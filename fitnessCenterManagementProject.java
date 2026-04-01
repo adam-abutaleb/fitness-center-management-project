@@ -37,10 +37,16 @@ public class fitnessCenterManagementProject {
 
         //find age in 2026
         int tr1Agein2026 = 2026 - tr1BirthYear;
-        //find weekly pay 
+        //find weekly pay including overtime hours
         double tr1WklyPayRate = tr1WklyTrainingHours * tr1HourlyPayRate;
+        double tr1WeeklySalaryWithOvertime;
+        if (tr1WklyTrainingHours <= 40) {
+            tr1WeeklySalaryWithOvertime = tr1WklyPayRate;
+        } else {
+            tr1WeeklySalaryWithOvertime = (40 * tr1HourlyPayRate) + ((tr1WklyTrainingHours - 40) * 1.5 * tr1HourlyPayRate);
+        }
         //find anual salary
-        double tr1AnnualSalary = tr1WklyPayRate * 52;
+        double tr1AnnualSalary = tr1WeeklySalaryWithOvertime * 52;
         //find tax
         double tr1TaxDeduct = tr1AnnualSalary * 0.05;
         //find net income
@@ -77,10 +83,16 @@ public class fitnessCenterManagementProject {
 
         //find age in 2026
         int tr2Agein2026 = 2026 - tr2BirthYear;
-        //find weekly pay 
+        //find weekly pay including overtime hours
         double tr2WklyPayRate = tr2WklyTrainingHours * tr2HourlyPayRate;
+        double tr2WeeklySalaryWithOvertime;
+        if (tr2WklyTrainingHours <= 40) {
+            tr2WeeklySalaryWithOvertime = tr2WklyPayRate;
+        } else {
+            tr2WeeklySalaryWithOvertime = (40 * tr2HourlyPayRate) + ((tr2WklyTrainingHours - 40) * 1.5 * tr2HourlyPayRate);
+        }
         //find anual salary
-        double tr2AnnualSalary = tr2WklyPayRate * 52;
+        double tr2AnnualSalary = tr2WeeklySalaryWithOvertime * 52;
         //find tax
         double tr2TaxDeduct = tr2AnnualSalary * 0.05;
         //find net income
@@ -117,10 +129,16 @@ public class fitnessCenterManagementProject {
 
         //find age in 2026
         int tr3Agein2026 = 2026 - tr3BirthYear;
-        //find weekly pay 
+         //find weekly pay including overtime hours
         double tr3WklyPayRate = tr3WklyTrainingHours * tr3HourlyPayRate;
+        double tr3WeeklySalaryWithOvertime;
+        if (tr3WklyTrainingHours <= 40) {
+            tr3WeeklySalaryWithOvertime = tr3WklyPayRate;
+        } else {
+            tr3WeeklySalaryWithOvertime = (40 * tr3HourlyPayRate) + ((tr3WklyTrainingHours - 40) * 1.5 * tr3HourlyPayRate);
+        }
         //find anual salary
-        double tr3AnnualSalary = tr3WklyPayRate * 52;
+        double tr3AnnualSalary = tr3WeeklySalaryWithOvertime * 52;
         //find tax
         double tr3TaxDeduct = tr3AnnualSalary * 0.05;
         //find net income
@@ -392,6 +410,150 @@ public class fitnessCenterManagementProject {
         System.out.printf("Predicted Budget for 50 Trainers: $%.2f\n", gymPredictedSalary50tr);
         System.out.printf("Average Member Weight: %.2f lb\n", gymAvgMemberWeight);
         System.out.printf("Average Member Height: %.2f in\n", gymAvgMemberHeight);
+        System.out.println("");
+
+
+        //Adding in all output sections that are from part 2
+        System.out.println("For the following staff members and patients:");
+        System.out.println("Trainer Weekly Pay with Overtime:");
+        System.out.println("Trainer #1 weekly pay: $" + tr1WeeklySalaryWithOvertime);
+        System.out.println("Trainer #2 weekly pay: $" + tr2WeeklySalaryWithOvertime);
+        System.out.println("Trainer #3 weekly pay: $" + tr3WeeklySalaryWithOvertime);
+        System.out.println("");
+        
+        //highest salaries by checking each salary and comparing it
+        if (tr1AnnualSalary > tr2AnnualSalary && tr1AnnualSalary > tr3AnnualSalary) {
+            System.out.println("Highest salary: $" + tr1AnnualSalary + ", Trainer: " + tr1FirstName + " " + tr1LastName);
+        } else if (tr2AnnualSalary > tr1AnnualSalary && tr2AnnualSalary > tr3AnnualSalary) {
+            System.out.println("Highest salary: $" + tr2AnnualSalary + ", Trainer: " + tr2FirstName + " " + tr2LastName);
+        } else {
+            System.out.println("Highest salary: $" + tr3AnnualSalary + ", Trainer: " + tr3FirstName + " " + tr3LastName);   
+        }
+        //lowest salaries by checking each salary and comparing it
+        if (tr1AnnualSalary < tr2AnnualSalary && tr1AnnualSalary < tr3AnnualSalary) {
+            System.out.println("Lowest salary: $" + tr1AnnualSalary + ", Trainer: " + tr1FirstName + " " + tr1LastName);
+        } else if (tr2AnnualSalary < tr1AnnualSalary && tr2AnnualSalary < tr3AnnualSalary) {
+            System.out.println("Lowest salary: $" + tr2AnnualSalary + ", Trainer: " + tr2FirstName + " " + tr2LastName);
+        } else {
+            System.out.println("Lowest salary: $" + tr3AnnualSalary + ", Trainer: " + tr3FirstName + " " + tr3LastName);   
+        }
+        //printing trainers with yoga specialty
+        //make sure the first letter is uppercase so the check for exact match yoga will give accurate results
+        tr1Specialty = Character.toUpperCase(tr1Specialty.charAt(0)) + tr1Specialty.substring(1);
+        tr2Specialty = Character.toUpperCase(tr2Specialty.charAt(0)) + tr2Specialty.substring(1);
+        tr3Specialty = Character.toUpperCase(tr3Specialty.charAt(0)) + tr3Specialty.substring(1);
+        System.out.println("");
+        System.out.println("Yoga Trainers:");
+        if (tr1Specialty.equals("Yoga")) {
+            System.out.println(tr1FirstName + " " + tr1LastName);
+        } 
+        if (tr2Specialty.equals("Yoga")) {
+            System.out.println(tr2FirstName + " " + tr2LastName);
+        } 
+        if (tr3Specialty.equals("Yoga")) {
+            System.out.println(tr3FirstName + " " + tr3LastName);
+        } 
+        if (!tr1Specialty.equals("Yoga") && !tr2Specialty.equals("Yoga") && !tr3Specialty.equals("Yoga")) {
+            System.out.println("No trainers with yoga specialty");
+        }
+        //member branch statement checks
+        //check members' BMI status
+        System.out.println("");
+        System.out.println("Member BMI Status:");
+        if (mem1BMI < 18.5) {
+            System.out.println("Member #1: Underweight");
+        } else if (18.5 < mem1BMI && mem1BMI < 25 ) {
+            System.out.println("Member #1: Healthy");
+        } else if (25 < mem1BMI && mem1BMI < 30) {
+            System.out.println("Member #1: Overweight");
+        } else if (mem1BMI > 30) {
+            System.out.println("Member #1: Obese");
+        }
+        //repeat for members 2 and 3
+        if (mem2BMI < 18.5) {
+            System.out.println("Member #2: Underweight");
+        } else if (18.5 < mem2BMI && mem2BMI < 25 ) {
+            System.out.println("Member #2: Healthy");
+        } else if (25 < mem2BMI && mem2BMI < 30) {
+            System.out.println("Member #2: Overweight");
+        }  else if (mem2BMI > 30) {
+            System.out.println("Member #2: Obese");
+        }
+        if (mem3BMI < 18.5) {
+            System.out.println("Member #3: Underweight");
+        } else if (18.5 < mem3BMI && mem3BMI < 25 ) {
+            System.out.println("Member #3: Healthy");
+        } else if (25 < mem3BMI && mem3BMI < 30) {
+            System.out.println("Member #3: Overweight");
+        }  else if (mem3BMI > 30) {
+            System.out.println("Member #3: Obese");
+        }
+        System.out.println("");
+        //print the member activity levels
+        System.out.println("Member Activity Level:");
+        if (mem1WklyWorkoutHours < 1.0) {
+            System.out.println("Member #1: Sedentary");
+        } else if (mem1WklyWorkoutHours > 1.0 && mem1WklyWorkoutHours < 4.0) {
+            System.out.println("Member #1: Moderatlely Active");
+        } else if (mem1WklyWorkoutHours > 4.0) {
+            System.out.println("Member #1: Highly Active");
+        }
+        //member 2 and 3
+        if (mem2WklyWorkoutHours < 1.0) {
+            System.out.println("Member #2: Sedentary");
+        } else if (mem2WklyWorkoutHours > 1.0 && mem2WklyWorkoutHours < 4.0) {
+            System.out.println("Member #2: Moderatlely Active");
+        } else if (mem2WklyWorkoutHours > 4.0) {
+            System.out.println("Member #2: Highly Active");
+        }
+        if (mem3WklyWorkoutHours < 1.0) {
+            System.out.println("Member #3: Sedentary");
+        } else if (mem3WklyWorkoutHours > 1.0 && mem3WklyWorkoutHours < 4.0) {
+            System.out.println("Member #3: Moderatlely Active");
+        } else if (mem3WklyWorkoutHours > 4.0) {
+            System.out.println("Member #3: Highly Active");
+        }
+        System.out.println("");
+        //check trainers' average ratings and give them grades
+        System.out.println("Trainer Service Quality:");
+        if (tr1AvgRating >= 5.0) {
+            System.out.println("Trainer #1: Excellent Service");
+        } else if (3.0 < tr1AvgRating && tr1AvgRating < 5.0) {
+            System.out.println("Trainer #1: Good Service");
+        } else {
+            System.out.println("Trainer #1: Poor Service");
+        }
+        //trainer 2 and 3 
+        if (tr2AvgRating >= 5.0) {
+            System.out.println("Trainer #2: Excellent Service");
+        } else if (3.0 < tr2AvgRating && tr2AvgRating < 5.0) {
+            System.out.println("Trainer #2: Good Service");
+        } else {
+            System.out.println("Trainer #2: Poor Service");
+        }
+        
+        if (tr3AvgRating >= 5.0) {
+            System.out.println("Trainer #3: Excellent Service");
+        } else if (3.0 < tr3AvgRating && tr3AvgRating < 5.0) {
+            System.out.println("Trainer #3: Good Service");
+        } else {
+            System.out.println("Trainer #3: Poor Service");
+        }
+        System.out.println("");
+        System.out.println("Bonus Eligibility:");
+        if (tr1AvgRating >= 4.8) {
+            System.out.println("Trainer #1: " + tr1FirstName + " " + tr1LastName);
+        }
+        //tr2, tr3
+        if (tr2AvgRating >= 4.8) {
+            System.out.println("Trainer #2: " + tr2FirstName + " " + tr2LastName);
+        }
+        if (tr3AvgRating >= 4.8) {
+            System.out.println("Trainer #3: " + tr3FirstName + " " + tr3LastName);
+        }
+        if (tr1AvgRating < 4.8 && tr2AvgRating < 4.8 && tr3AvgRating < 4.8) {
+            System.out.println("No trainers are currently eligible for bonus.");
+        }
 
 
 
