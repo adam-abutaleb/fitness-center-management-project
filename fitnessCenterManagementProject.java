@@ -5,10 +5,52 @@ public class fitnessCenterManagementProject {
         Scanner scnr = new Scanner(System.in);
 
         
-        //This first section will be to gather all the information for the three trainers
+        /*The following sections of code will be used to gather data and use it to manage a fitness center operations
+        We will collect user inputs, conduct some processing, and produce an output for the user to analyze*/
+
+        //array decleration phase
+        //arrays for trainers
+        String[] trainerFirstNames = new String[100];
+        String[] trainerLastNames = new String[100];
+        int[] trainerBirthYears = new int[100];
+        String[] trainerGenders = new String[100];
+        String[] trainerSpecialties = new String[100];
+        double[] trainersWklyTrainingHours = new double[100];
+        double[] trainersHourlyPayRate = new double[100];
+        String[] trainerCertifications = new String[100];
         
         
-        //trainer #1
+        //this first loop will be responsible for collecting the input of 3 trainers' data
+        for (int i = 0; i < 3; ++i) {
+            System.out.println("Enter information for trainer " + (i+1) + ":"); //prompting for which trainer we are collecting data
+            System.out.print("First name: "); 
+            trainerFirstNames[i] = scnr.next(); 
+            System.out.print("Last Name: ");
+            trainerLastNames[i] = scnr.next();
+            //Stores the user name inputs into the array of first names and the array of last names
+            //year of birth
+            System.out.print("Year of birth: ");
+            trainerBirthYears[i] = scnr.nextInt();
+            //gender
+            System.out.print("Gender (Male/Female): ");
+            trainerGenders[i] = scnr.next();
+            //specialty
+            System.out.print("Specialty (Strength, Cardio, Yoga, or Rehab): ");
+            trainerSpecialties[i] = scnr.next();
+            //weekly training hours
+            System.out.print("Weekly training hours: ");
+            trainersWklyTrainingHours[i] = scnr.nextDouble();
+            //hourly pay rate
+            System.out.print("Hourly pay rate: ");
+            trainersHourlyPayRate[i] = scnr.nextDouble();
+            //certfication
+            System.out.print("Is trainer " + (i+1) + " certified? (Yes/No): ");
+            trainerCertifications[i] = scnr.next();
+            System.out.println("");
+        }
+
+
+        //FIXME Outdated code that needs to be refactored for all sections
         System.out.println("Enter information for trainer one: ");
         //first name
         System.out.print("First name: ");
