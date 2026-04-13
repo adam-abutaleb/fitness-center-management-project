@@ -18,12 +18,42 @@ public class fitnessCenterManagementProject {
         double[] trainersWklyTrainingHours = new double[100];
         double[] trainersHourlyPayRate = new double[100];
         String[] trainerCertifications = new String[100];
+
+        //arrays for members
+        String[] memberFirstNames = new String[100];
+        String[] memberLastNames = new String[100];
+        int [] memberBirthYears = new int[100];
+        String[] memberGenders = new String[100];
+        String[] memberPhoneNumbers = new String[100];
+        double[] memberWeights = new double[100];
+        int [] memberHeights = new int[100];
+        double [] memberWklyWorkoutHours = new double[100];
+
         
-        
-        //this first loop will be responsible for collecting the input of 3 trainers' data
-        for (int i = 0; i < 3; ++i) {
+        //gather the number of trainers and number of members
+        int numberOfTrainers = 1000;
+        int numberOfMembers = 1000;
+        while (numberOfTrainers >= 101) {
+            System.out.print("Enter the number of trainers: ");
+            numberOfTrainers = scnr.nextInt();
+            if (numberOfTrainers >= 101) {
+                System.out.println("Too many trainers inputted, input a number equal to or less than 100.");
+            }
+        }
+        while (numberOfMembers >= 101) {
+            System.out.print("Enter the number of members: ");
+            numberOfMembers = scnr.nextInt();
+            if (numberOfMembers >= 101) {
+                System.out.println("Too many members inputted, input a number equal to or less than 100.");
+            }
+        }
+        System.out.println("");
+
+
+        //this first loop will be responsible for collecting the input of  numTrainers' data
+        for (int i = 0; i < numberOfTrainers; ++i) {
             System.out.println("Enter information for trainer " + (i+1) + ":"); //prompting for which trainer we are collecting data
-            System.out.print("First name: "); 
+            System.out.print("First Name: "); 
             trainerFirstNames[i] = scnr.next(); 
             System.out.print("Last Name: ");
             trainerLastNames[i] = scnr.next();
@@ -48,6 +78,60 @@ public class fitnessCenterManagementProject {
             trainerCertifications[i] = scnr.next();
             System.out.println("");
         }
+        
+
+        //this second loop will be responsible for collecting the input of numMembers' data
+        for (int i = 0; i < numberOfMembers; ++i) {
+            System.out.println("Enter information for member " + (i+1) + ":"); //prompting for which member we are collecting data
+            System.out.print("First Name: ");
+            memberFirstNames[i] = scnr.next();
+            System.out.print("Last Name: ");
+            memberLastNames[i] = scnr.next();
+            //year of birth
+            System.out.print("Year of birth: ");
+            memberBirthYears[i] = scnr.nextInt();
+            //gender
+            System.out.print("Gender (Male/Female): ");
+            memberGenders[i] = scnr.next();
+            //phone number
+            System.out.print("Phone number: ");
+            memberPhoneNumbers[i] = scnr.next();
+            //weight (lb)
+            System.out.print("Weight (lb): ");
+            memberWeights[i] = scnr.nextDouble();
+            //height (inches)
+            System.out.print("Height (inches): ");
+            memberHeights[i] = scnr.nextInt();
+            //wkly workout hours
+            System.out.print("Weekly workout hours: ");
+            memberWklyWorkoutHours[i] = scnr.nextDouble();
+            System.out.println("");
+        }
+        
+    
+        //this section of arrays and loops gathers the ratings of members for each trainer
+        //the first [] is rows, the slow moving outer loop, and the 2nd [] is columns
+        int [][] trainersRatings = new int[numberOfMembers][numberOfTrainers];
+        for (int m = 0; m < numberOfMembers; ++m) {
+            System.out.println("Enter the ratings of member " + (m+1) + ": ");
+            for (int t = 0; t < numberOfTrainers; ++t) {
+                System.out.print("Trainer " + (t+1) + "'s rating: ");
+                trainersRatings[m][t] = scnr.nextInt();
+            }
+            System.out.println("");
+        }
+
+        /*now that all information has been collected and stored using arrays and loops,
+        We must format and output all the information using arrays and loops */
+        //in previous sections, calculations were made and stored in new variables
+        //for this section, calculations will be made at the time of output to avoid incorrectly running the program
+        
+        //FIXME add the loops to print trainer information, member information
+        //don't print any of the other overall statistics, or avgs, or highest paid, or highest trainer yet, wait to ask a question
+        
+
+        
+            
 
 
         //FIXME Outdated code that needs to be refactored for all sections
