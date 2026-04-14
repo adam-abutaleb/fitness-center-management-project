@@ -33,20 +33,25 @@ public class fitnessCenterManagementProject {
         //gather the number of trainers and number of members
         int numberOfTrainers = 1000;
         int numberOfMembers = 1000;
-        while (numberOfTrainers >= 101) {
+        while (numberOfTrainers > 100 || numberOfTrainers < 1) {
             System.out.print("Enter the number of trainers: ");
             numberOfTrainers = scnr.nextInt();
-            if (numberOfTrainers >= 101) {
+            if (numberOfTrainers > 100) {
                 System.out.println("Too many trainers inputted, input a number equal to or less than 100.");
+            } if (numberOfTrainers < 1) {
+                System.out.println("Enter more than 0 trainers.");
             }
         }
-        while (numberOfMembers >= 101) {
+        while (numberOfMembers > 100 || numberOfMembers < 1) {
             System.out.print("Enter the number of members: ");
             numberOfMembers = scnr.nextInt();
-            if (numberOfMembers >= 101) {
+            if (numberOfMembers > 100) {
                 System.out.println("Too many members inputted, input a number equal to or less than 100.");
+            } if (numberOfMembers < 1) {
+                System.out.println("Enter more than 0 members.");
             }
         }
+        
         System.out.println("");
 
 
@@ -110,30 +115,108 @@ public class fitnessCenterManagementProject {
         
     
         //this section of arrays and loops gathers the ratings of members for each trainer
-        //the first [] is rows, the slow moving outer loop, and the 2nd [] is columns
-        int [][] trainersRatings = new int[numberOfMembers][numberOfTrainers];
+        double [][] trainersRatings = new double[numberOfMembers][numberOfTrainers];
         for (int m = 0; m < numberOfMembers; ++m) {
-            System.out.println("Enter the ratings of member " + (m+1) + ": ");
+            System.out.println("Enter ratings by member " + (m+1) + " (1-5): ");
             for (int t = 0; t < numberOfTrainers; ++t) {
-                System.out.print("Trainer " + (t+1) + "'s rating: ");
+                System.out.print("Rating for trainer " + (t+1) + ": ");
                 trainersRatings[m][t] = scnr.nextInt();
             }
             System.out.println("");
         }
+
+        //find the average rating of trainers
+        double[] trainerAvgRatings = new double[100];
+
+        for (int t = 0; t < numberOfTrainers; ++t) {
+            double TOTAL = 0;
+            for (int m = 0; m < numberOfMembers; ++m) {
+                TOTAL = TOTAL + trainersRatings[m][t];
+            }
+            trainerAvgRatings[t] = (TOTAL/numberOfMembers);
+        }
+        
 
         /*now that all information has been collected and stored using arrays and loops,
         We must format and output all the information using arrays and loops */
         //in previous sections, calculations were made and stored in new variables
         //for this section, calculations will be made at the time of output to avoid incorrectly running the program
         
-        //FIXME add the loops to print trainer information, member information
-        //don't print any of the other overall statistics, or avgs, or highest paid, or highest trainer yet, wait to ask a question
+        System.out.println("TRAINERS INFORMATION");
+        System.out.println("----------------------------------------------------");
+        for (int i = 0; i < numberOfTrainers; ++i) {
+            //print the name
+            System.out.print("Trainer #" +(i+1) + ": " + trainerFirstNames[i] + " " + trainerLastNames[i] + " | ");
+            //print specialty and certification
+            System.out.println("Specialty: " + trainerSpecialties[i] + " | " + "Certified: " + trainerCertifications[i]);
+            //print age in 2026
+            System.out.println("Age in 2026: " + (2026 - trainerBirthYears[i]));
+            //print weekly pay
+            System.out.printf("Weekly pay: $%.2f\n", (trainersWklyTrainingHours[i] * trainersHourlyPayRate[i]));
+            //print annual salary
+            System.out.printf("Annual salary: $%.2f\n", (52*trainersWklyTrainingHours[i]*trainersHourlyPayRate[i]));
+            //print tax deducted
+            System.out.printf("Tax (5%%): $%.2f\n", (0.05*trainersWklyTrainingHours[i]*trainersHourlyPayRate[i]*52));
+            //print net income 
+            System.out.printf("Net Income: $%.2f\n", ((52*trainersWklyTrainingHours[i]*trainersHourlyPayRate[i])-(0.05*trainersWklyTrainingHours[i]*trainersHourlyPayRate[i]*52)));
+            //print average rating
+            System.out.printf("Average rating: %.2f\n", trainerAvgRatings[i]);
+            System.out.println("");
+        }
+
+        //output member information
+
+        double[] memberBMIs = new double[100];
+        for (int i = 0; i < numberOfMembers; i++) {
+            memberBMIs[i] = ((memberWeights[i]/Math.pow(memberHeights[i], 2)) * 703);
+        }
+
+        System.out.println("MEMBERS INFORMATION");
+        System.out.println("----------------------------------------------------");
+        for (int i = 0; i < numberOfMembers; ++i) {
+            System.out.println("Member #" + (i+1) + ": " + memberFirstNames[i] + " " + memberLastNames[i]); 
+            System.out.println("Age in 2026: " + (2026-memberBirthYears[i]));
+            System.out.printf("BMI: %.2f\n", memberBMIs[i]);
+            System.out.printf("Yearly Workout Hours: %.2f\n", (memberWklyWorkoutHours[i] * 52));
+            System.out.println("");
+
+        }
+
+        //calculate the overall statistics to be outputted
+        
+        //find the expected salary of 50 trainers and the total salary for all trainers
+        double trainersAnnualSalary = 0;
+        double trPredictedSalary50tr = 0;
+        for (int i = 0; i < numberOfTrainers; ++i) {
+            //every iteration adds the next trainer to the total
+            trainersAnnualSalary = (52*trainersWklyTrainingHours[i]*trainersHourlyPayRate[i]) + trainersAnnualSalary;
+        } trPredictedSalary50tr = (trainersAnnualSalary/numberOfTrainers) * 50;
+        
+        //avg member weights and heights
+        double memberAvgHeight = 0;
+        double memberAvgWeight = 0;
+        for (int i = 0; i < numberOfMembers; ++i) {
+            memberAvgHeight = memberHeights[i] + memberAvgHeight;
+            memberAvgWeight = memberWeights[i] + memberAvgWeight;
+            //right now, these variables memberAvg are just holding the total weight and the total height
+        } memberAvgHeight = memberAvgHeight/numberOfMembers;
+        memberAvgWeight = memberAvgWeight/numberOfMembers;
         
 
+        //output overall statistics
+        System.out.println("OVERALL STATISTICS");
+        System.out.println("----------------------------------------------------");
+        System.out.printf("Total Annual Salary (all trainers): $%.2f\n", trainersAnnualSalary);
+        System.out.printf("Predicted Budget for 50 Trainers: $%.2f\n", trPredictedSalary50tr);
+        System.out.printf("Average Member Weight: %.2f lb\n", memberAvgWeight);
+        System.out.printf("Average Member Height: %.2f in\n", memberAvgHeight);
+        System.out.println("");
+
+        //part one of project now optomized to run using for loops and arrays
+        //FIXME implement all requirments of the second and third part of the project using loops and arrays
+
         
-            
-
-
+        
         //FIXME Outdated code that needs to be refactored for all sections
         System.out.println("Enter information for trainer one: ");
         //first name
