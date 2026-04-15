@@ -325,7 +325,7 @@ public class fitnessCenterManagementProject {
         } System.out.println("");
         //check bonus eligibility
         int bonusCount = 0;
-        System.out.println(" Bonus eligibility:");
+        System.out.println("Bonus eligibility:");
         for (int i = 0; i < numberOfTrainers; ++i) {
             if (trainerAvgRatings[i] >= 4.8) {
                 System.out.println(trainerFirstNames[i] + " " + trainerLastNames[i]);
@@ -334,13 +334,30 @@ public class fitnessCenterManagementProject {
         } //check to see if there are no trainers eligilibe
         if (bonusCount == 0) {
             System.out.println("No trainers are currently eligible for bonus.");
+        } System.out.println("");
+        
+        
+        System.out.println("Trainers sorted from highest to lowest based off ratings:");
+        //sort the trainers by average rating using bubble sorting
+        for (int i = 0; i < (numberOfTrainers - 1); ++i) {
+            for (int j = 0; j < (numberOfTrainers - i - 1); ++j) {
+                if (trainerAvgRatings[j] < trainerAvgRatings[j+1]) {
+                    double temp = trainerAvgRatings[j];
+                    trainerAvgRatings[j] = trainerAvgRatings[j+1];
+                    trainerAvgRatings[j+1] = temp;
+                }
+            }
+        }
+        //output the formatted array
+        for (int i = 0; i < numberOfTrainers; ++i) {
+            System.out.printf("Trainer #%d %s %s %.2f\n", i+1, trainerFirstNames[i], trainerLastNames[i], trainerAvgRatings[i]);
+
         }
         
         
         
+    
         
-    
-    
     
     
     
