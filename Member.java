@@ -1,0 +1,74 @@
+public class Member {
+    //declare the data members for use in the program
+    private String firstName;
+    private String lastName;
+    private int birthYear;
+    private String gender;
+    private String phoneNumber;
+    private double weight;
+    private int height;
+    private double wklyWorkoutHours;
+    
+
+
+    //create constructors for when main creates an object of this class
+    public Member(String userFirstName, String userLastName, int userBirthYear, String userGender,
+    String userPhoneNumber, double userWeight, int userHeight, double userWklyWorkoutHours) {
+        firstName = userFirstName;
+        lastName = userLastName;
+        birthYear = userBirthYear;
+        gender = userGender;
+        phoneNumber = userPhoneNumber;
+        weight = userWeight;
+        height = userHeight;
+        wklyWorkoutHours = userWklyWorkoutHours;
+    }
+
+    //overload the constructor
+    public Member() {
+        firstName = "Joe";
+        lastName = "Random";
+        birthYear = 2000;
+        gender = "Unknown";
+        phoneNumber = "NO_PHONE_NUMBER";
+        weight = 1;
+        height = 2;
+        wklyWorkoutHours = 0;
+    }    
+    //add mutators and accesors for all of my private data members
+    //first name
+    public void setFirstName(String userFirstName) {
+        this.firstName = userFirstName;
+    } public String getFirstName() { return firstName; }
+    //last name
+    public void setLastName(String userLastName) {
+        this.lastName = userLastName;
+    } public String getLastName() { return lastName; }
+    //birth year
+    public void setBirthYear(int userBirthYear) {
+        this.birthYear = userBirthYear;
+    } public int getBirthYear() { return birthYear; }
+    //gender
+    public void setGender(String userGender) {
+        this.gender = userGender;
+    } public String getGender() { return gender; }
+    //phoneNumber
+    public void setPhoneNumber(String userPhoneNumber) {
+        this.phoneNumber = userPhoneNumber;
+    } public String getPhoneNumber() { return phoneNumber; }
+    //weight
+    public void setWeight(double userWeight) {
+        this.weight = userWeight;
+    } public double getWeight() { return weight; }
+    //height
+    public void setHeight(int userHeight) {
+        this.height = userHeight;
+    } public int getHeight() { return height; } 
+    //wklyWorkoutHours
+    public void setWklyWorkoutHours(double userWklyWorkoutHours) {
+        this.wklyWorkoutHours = userWklyWorkoutHours;
+    } public double getWklyWorkoutHours() { return wklyWorkoutHours; }
+   
+
+}
+
