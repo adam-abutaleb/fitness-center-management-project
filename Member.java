@@ -35,7 +35,7 @@ public class Member {
         height = 2;
         wklyWorkoutHours = 0;
     }    
-    //add mutators and accesors for all of my private data members
+    //add mutators and accesors for all of the private data members
     //first name
     public void setFirstName(String userFirstName) {
         this.firstName = userFirstName;
