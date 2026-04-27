@@ -70,5 +70,24 @@ public class Member {
     } public double getWklyWorkoutHours() { return wklyWorkoutHours; }
    
 
+    //method that is designed to output member information
+    public void outputMemberInformation(int memberNumber) {
+        int age = 2026 - birthYear;
+        double bmi = ((weight/Math.pow(height, 2)) * 703);
+        double yearlyWorkoutHours = wklyWorkoutHours * 52;
+
+        //start outputting the information
+        //print the name
+        System.out.println("Member #" + memberNumber + ": " + firstName + " " + lastName);
+        //print age in 2026
+        System.out.println("Age in 2026: " + age);
+        //print BMI
+        System.out.printf("BMI: %.2f\n", bmi);
+        //print yearly workout hours
+        System.out.printf("Yearly Workout Hours: %.2f\n", yearlyWorkoutHours);
+   
+        System.out.println("");
+    }
+
 }
 

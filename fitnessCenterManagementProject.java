@@ -34,6 +34,7 @@ public class fitnessCenterManagementProject {
         Trainer[] trainerList = new Trainer[numberOfTrainers];
         Member[] memberList = new Member[numberOfMembers];
         
+        System.out.println("");
         //populate the objects by collecting the trainer information
         for (int i = 0; i < numberOfTrainers; ++i) {
             trainerList[i] = new Trainer(); //create the object first
@@ -93,6 +94,54 @@ public class fitnessCenterManagementProject {
             memberList[i].setWklyWorkoutHours(scnr.nextDouble());
             System.out.println("");
         }
+
+        //gather the ratings of members for each trainer using a 2-d array
+        double [][] trainersRatings = new double[numberOfMembers][numberOfTrainers];
+        for (int m = 0; m < numberOfMembers; ++m) {
+            System.out.println("Enter ratings by member " + (m+1) + " (1-5): ");
+            for (int t = 0; t < numberOfTrainers; ++t) {
+                System.out.print("Rating for trainer " + (t+1) + ": ");
+                trainersRatings[m][t] = scnr.nextDouble();
+                /*this approach stores each rating by storing which member gave the rating in the row, and putting
+                 the rating of the trainer in the corresponding column */
+            }
+            System.out.println("");
+        }
+
+        //calculate the average trainer ratings
+        double[] trainerAvgRatings = new double[numberOfTrainers];
+        for (int t = 0; t < numberOfTrainers; ++t) {
+            double total = 0; //adds all ratings to a temporary variable
+            for (int m = 0; m < numberOfMembers; ++m) {
+                total = total + trainersRatings[m][t];
+            }
+            //find the average
+            trainerAvgRatings[t] = total/numberOfMembers;
+        }
+
+
+        /*FIXME implement all other requirments of the program, such as finding trainers
+        FIXME with yoga specialty, highest and lost salaries, etc. */
+
+        System.out.println("TRAINERS INFORMATION");
+        System.out.println("----------------------------------------------------");
+        //call the method for each object inside the array
+        //i is used as an index to know which trainer to print
+        for (int i = 0; i < numberOfTrainers; ++i) {
+            trainerList[i].outputTrainerInformation(i+1, trainerAvgRatings[i]);
+        }
+
+        //repeat this process to output members' info
+        System.out.println("MEMBERS INFORMATION");
+        System.out.println("----------------------------------------------------");
+        for (int i = 0; i < numberOfMembers; ++i) {
+            memberList[i].outputMemberInformation(i+1);
+        }
+
+
+
+
+
     }
 }
 
