@@ -89,5 +89,32 @@ public class Member {
         System.out.println("");
     }
 
+    //method to find BMI classification
+    public String getBMIClassification() {
+        double bmi = ((weight/Math.pow(height, 2)) * 703);
+
+        if (bmi < 18.5) {
+            return  "Underweight";
+        } else if (bmi < 25) {
+            return "Healthy";
+        } else if (bmi < 30) {
+            return  "Overweight";
+        } else {
+            return "Obese";
+        }
+            
+    }
+    //method to find activity level classification
+    public String getActivityLevelClassification() {
+        if (wklyWorkoutHours < 1.0) {
+                return "Sedentary";
+            } else if (wklyWorkoutHours < 4.0) {
+                return "Moderately Active";
+            } else {
+                return "Highly Active";
+            }
+        
+    }
+
 }
 

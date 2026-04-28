@@ -72,6 +72,7 @@ public class Trainer {
     } public String getCertification () { return certification; }
    
 
+
     //method that is designed to output trainer information
     public void outputTrainerInformation(int trainerNumber, double avgRating) {
         int age = 2026 - birthYear;
@@ -98,5 +99,33 @@ public class Trainer {
         System.out.printf("Average rating: %.2f\n", avgRating);
         System.out.println("");
     }
+
+    //method that calculates overtime pay
+    public double calculateOvertimePay() {
+        if (wklyTrainingHours <= 40) {
+            return wklyTrainingHours * hourlyPayRate;
+        } else {
+            return (40 * hourlyPayRate) + ((wklyTrainingHours-40) * 1.5 * hourlyPayRate);
+        }
+    }
+
+    //method that calculates annual salary
+    public double getAnnualSalary() {
+        return hourlyPayRate * wklyTrainingHours * 52;
+    }
+
+    //method to find trainer quality of servie
+    public String getTrainerServiceQuality(double avgRating) {
+        if (avgRating < 3.0) {
+                return "Poor Service";
+            } else if (avgRating < 5.0) {
+                return "Good Service";
+            } else {
+                return "Excellent Service";
+            }
+
+    }
+   
+    
 
 }

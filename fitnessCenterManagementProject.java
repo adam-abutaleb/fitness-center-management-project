@@ -6,7 +6,7 @@ public class fitnessCenterManagementProject {
         /*The following sections of code will be used to gather data and use it to manage a fitness center operations
         We will collect user inputs, conduct some processing, and produce an output for the user to analyze*/
         //FIXME create the same features as the previous part of the program, but using objects of the Trainer and Member classes  
-        //There are no new features to be added! :]      
+        //There are no new features to be added that weren't in previous parts! :]      
         
         //gather the number of trainers and number of members
         int numberOfTrainers = 0;
@@ -120,9 +120,7 @@ public class fitnessCenterManagementProject {
         }
 
 
-        /*FIXME implement all other requirments of the program, such as finding trainers
-        FIXME with yoga specialty, highest and lost salaries, etc. */
-
+       
         System.out.println("TRAINERS INFORMATION");
         System.out.println("----------------------------------------------------");
         //call the method for each object inside the array
@@ -137,6 +135,154 @@ public class fitnessCenterManagementProject {
         for (int i = 0; i < numberOfMembers; ++i) {
             memberList[i].outputMemberInformation(i+1);
         }
+
+        /*All information has been stored using classes and outputted in proper format
+        This section will be for the calculation and output of the overall statistics */
+
+        //calculate the overall statistics to be outputted
+        
+        //find the expected salary of 50 trainers and the total salary for all trainers
+        double totalTrainersAnnualSalary = 0;
+        double trainerPredictedSalary50tr = 0;
+        for (int i = 0; i < numberOfTrainers; ++i) {
+            //every iteration adds the next trainer to the total
+            totalTrainersAnnualSalary = (52 * trainerList[i].getWklyTrainingHours() * trainerList[i].getHourlyPayRate()) + totalTrainersAnnualSalary;
+        } trainerPredictedSalary50tr = (totalTrainersAnnualSalary/numberOfTrainers) * 50;
+        
+        
+        //avg member weights and heights
+        double memberAvgHeight = 0;
+        double memberAvgWeight = 0;
+        for (int i = 0; i < numberOfMembers; ++i) {
+            memberAvgHeight = memberList[i].getHeight() + memberAvgHeight;
+            memberAvgWeight = memberList[i].getWeight() + memberAvgWeight;
+            //right now, these variables memberAvg are just holding the total weight and the total height
+        } memberAvgHeight = memberAvgHeight/numberOfMembers;
+        memberAvgWeight = memberAvgWeight/numberOfMembers;
+
+        
+        //output the overall staistics section
+        //output overall statistics
+        System.out.println("OVERALL STATISTICS");
+        System.out.println("----------------------------------------------------");
+        System.out.printf("Total Annual Salary (all trainers): $%.2f\n", totalTrainersAnnualSalary);
+        System.out.printf("Predicted Budget for 50 Trainers: $%.2f\n", trainerPredictedSalary50tr);
+        System.out.printf("Average Member Weight: %.2f lb\n", memberAvgWeight);
+        System.out.printf("Average Member Height: %.2f in\n", memberAvgHeight);
+        System.out.println("");
+
+
+
+       
+        //find the highest salary and lowest salary
+        double highestSalary = 0;
+        double lowestSalary = 1000000000;
+        String highestPaidTrainer = "";
+        String lowestPaidTrainer = "";
+
+        for (int i = 0; i < numberOfTrainers; ++i) {
+            if (trainerList[i].getAnnualSalary() > highestSalary) {
+                highestSalary = trainerList[i].getAnnualSalary();
+                highestPaidTrainer = trainerList[i].getFirstName() + " " + trainerList[i].getLastName();
+            }
+            if (trainerList[i].getAnnualSalary() < lowestSalary) {
+                lowestSalary = trainerList[i].getAnnualSalary(); 
+                lowestPaidTrainer = trainerList[i].getFirstName() + " " + trainerList[i].getLastName();
+            }
+        }
+
+        //output the results of overtime pay 
+        //the calculations for each trainers' overtime pay is done inside a member method
+        System.out.println("Trainer Weekly Pay with Overtime: ");
+        for (int i = 0; i < numberOfTrainers; ++i) {
+            System.out.printf("Trainer #%d weekly pay: $%.2f\n", (i+1), trainerList[i].calculateOvertimePay());
+        } System.out.println("");
+        //output the results of highest and lowest salaires
+        System.out.printf("Highest Salary: $%.2f", highestSalary);
+        System.out.println(", Trainer: " + highestPaidTrainer);
+        System.out.printf("Lowest Salary: $%.2f", lowestSalary);
+        System.out.println(", Trainer: " + lowestPaidTrainer);
+        System.out.println("");
+
+        //find trainers with yoga specialty
+        //the output will also be done inside the branching and looping
+        System.out.println("Yoga Trainers:");
+        int count = 0;
+        for (int i = 0; i < numberOfTrainers; ++i) {
+            String specialty = trainerList[i].getSpecialty();
+            specialty = Character.toUpperCase(specialty.charAt(0)) + specialty.substring(1).toLowerCase();
+            if (specialty.equals("Yoga")) {
+                System.out.println(trainerList[i].getFirstName() + " " + trainerList[i].getLastName());
+                count++;
+            }
+        } if (count == 0) {
+            System.out.println("There are no trainers with specialty: Yoga");
+        } System.out.println("");
+
+
+        //give members classifications for activity level and BMI classification
+        //print memberBMIClassification
+        System.out.println("Member BMI Status:");
+        for (int i = 0; i < numberOfMembers; ++i) {
+            System.out.println("Member #" + (i+1) + ": " + memberList[i].getBMIClassification());
+        } System.out.println("");
+        
+        //outputting member activity levels
+        for (int i = 0; i < numberOfMembers; ++i) {
+            System.out.println("Member #" + (i+1) + ": " + memberList[i].getActivityLevelClassification());
+        } System.out.println("");
+
+        //output trainer quality of servie
+        for (int i = 0; i < numberOfTrainers; ++i) {
+            System.out.println("Trainer #" + (i+1) + ": " + trainerList[i].getTrainerServiceQuality(trainerAvgRatings[i]));
+        } System.out.println("");
+
+        //check bonus eligibility
+        int bonusCount = 0;
+        System.out.println("Bonus Eligibility:");
+        for (int i = 0; i < numberOfTrainers; ++i) {
+            if (trainerAvgRatings[i] >= 4.8) {
+                //if this statement is true, the bonus eligible trainer is also printed
+                System.out.println(trainerList[i].getFirstName() + " " + trainerList[i].getLastName());
+                ++bonusCount;
+            }
+         } //have a print statement even if no trainers are bonus eligible 
+        if (bonusCount == 0) {
+            System.out.println("No trainers are currently eligible for bonus.");
+        } System.out.println("");
+
+
+      
+        System.out.println("Trainers sorted from highest to lowest based off ratings:");
+        //sort the trainers by average rating using bubble sorting
+        for (int i = 0; i < (numberOfTrainers - 1); ++i) {
+            for (int j = 0; j < (numberOfTrainers - i - 1); ++j) {
+                if (trainerAvgRatings[j] < trainerAvgRatings[j+1]) {
+                    //swap ratings
+                    double temp = trainerAvgRatings[j];
+                    trainerAvgRatings[j] = trainerAvgRatings[j+1];
+                    trainerAvgRatings[j+1] = temp;
+
+                    //swap trainers
+                    Trainer tempTrainer = trainerList[j];
+                    trainerList[j] = trainerList[j+1];
+                    trainerList[j+1] = tempTrainer;
+                }
+            }
+        }
+        //output the formatted array
+        for (int i = 0; i < numberOfTrainers; ++i) {
+            System.out.printf("Trainer #%d %s %s %.2f\n", i+1, trainerList[i].getFirstName(), trainerList[i].getLastName(), trainerAvgRatings[i]);
+        }
+
+
+        
+
+
+
+
+       
+
 
 
 
